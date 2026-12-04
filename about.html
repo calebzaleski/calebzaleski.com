@@ -4,41 +4,61 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>About | Caleb Zaleski</title>
-    <link rel="stylesheet" href="style.css?v=3">
+    <link rel="stylesheet" href="navbar.css">
+    <link rel="stylesheet" href="home.css?v=2">
+    <link rel="stylesheet" href="about.css?v=1">
 </head>
-<body>
-<!-- Empty div for navbar -->
+<body class="home about">
 <div id="navbar"></div>
 
-<!-- Your about page content -->
-<div class="aboutpage">
-    <img src="images/fullprofile.jpeg" class="aboutpageimg">
-    <div class="aboutpagetextwrapper">
+<main class="board">
+    <img class="portrait" src="images/fullprofile.jpeg" width="3748" height="5122" alt="Caleb Zaleski">
+
+    <section class="greeting">
         <h1>Hey there friend!</h1>
         <p>
             My name is Caleb Zaleski, and this is my very own website run on a Raspberry Pi 5. I am a freshman in college, and I am going to The Ohio State University!
             I have been working on a few public projects on GitHub that you can find here under my username @calebzaleski or by clicking the link on the footer. My résumé can be found by clicking: <a href="images/Resume.pdf">Resume</a></p>
+    </section>
+
+    <section class="tile">
         <p>
             I am studying Computer Science and Engineering in the Honors Program with a dual degree in Data Analytics.
             During the time I spend in college, I plan to go into the United States Marine Reserve Officer Corps and work in an intelligence role for the Corps.
         </p>
+    </section>
+
+    <section class="tile">
         <p>
             I love to be outdoors hiking and being in nature. I enjoy watching baseball, soccer, golf and Formula 1 races. I also like to spend my time working
             on various projects with my 3D printer, and my webservers. When I have time to just chill, I love to watch things like Star Wars and Lord of the Rings.
         </p>
+    </section>
 
-    </div>
-</div>
+    <!-- The second list is a copy, so the strip loops without a gap -->
+    <section class="favorites" aria-label="Favorite things">
+        <ul>
+            <li><img src="images/favorites/lotr.svg" width="70" height="55" alt="The Lord of the Rings"></li>
+            <li><img src="images/favorites/starwars.svg" width="98" height="43" alt="Star Wars"></li>
+            <li><img src="images/favorites/f1.svg" width="100" height="25" alt="Formula 1"></li>
+            <li><img src="images/favorites/marines.svg" width="148" height="32" alt="Marines"></li>
+            <li><img src="images/favorites/redbull.svg" width="107" height="26" alt="Red Bull"></li>
+            <li><img src="images/favorites/bambu.svg" width="100" height="36" alt="Bambu Lab"></li>
+        </ul>
+        <ul aria-hidden="true">
+            <li><img src="images/favorites/lotr.svg" width="70" height="55" alt=""></li>
+            <li><img src="images/favorites/starwars.svg" width="98" height="43" alt=""></li>
+            <li><img src="images/favorites/f1.svg" width="100" height="25" alt=""></li>
+            <li><img src="images/favorites/marines.svg" width="148" height="32" alt=""></li>
+            <li><img src="images/favorites/redbull.svg" width="107" height="26" alt=""></li>
+            <li><img src="images/favorites/bambu.svg" width="100" height="36" alt=""></li>
+        </ul>
+    </section>
+</main>
 
-<footer class="footer">
-    <p>
-        <a href="https://github.com/calebzaleski">
-            <img src="https://img.shields.io/badge/GitHub-000000?style=for-the-badge&logo=github&logoColor=white" alt="GitHub"/>
-        </a>
-        <a href="https://www.linkedin.com/in/caleb-zaleski">
-            <img src="https://img.shields.io/badge/LinkedIn-0077B5?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn"/>
-        </a>
-    </p>
+<footer class="links">
+    <a href="https://github.com/calebzaleski">GitHub</a>
+    <a href="https://www.linkedin.com/in/caleb-zaleski">LinkedIn</a>
 </footer>
 
 <!-- Load navbar -->

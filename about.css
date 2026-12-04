@@ -1,0 +1,82 @@
+/* About page. Colors, tiles and navbar come from home.css. */
+
+.about .board {
+    grid-template-columns: 432px minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+}
+
+.portrait {
+    grid-row: span 2;
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 18px;
+}
+
+.greeting {
+    grid-column: span 2;
+    padding: 36px 40px;
+    border-radius: 18px;
+    background: var(--lit);
+    color: var(--ink);
+}
+
+.greeting h1 {
+    margin: 0 0 16px;
+    font-family: var(--book);
+    font-size: clamp(2rem, 1.6rem + 1.6vw, 2.75rem);
+    font-weight: 400;
+    line-height: 1.2;
+}
+
+.greeting p { font-size: 1.125rem; }
+.greeting a { color: inherit; font-weight: 600; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.greeting a:hover { text-decoration-color: var(--brass); }
+.greeting a:focus-visible { outline-color: var(--ink); }
+
+.favorites {
+    grid-column: 1 / -1;
+    display: flex;
+    overflow: hidden;
+    padding: 16px 0;
+    background: var(--tile);
+    -webkit-mask: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+    mask: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+}
+
+.favorites ul {
+    flex: none;
+    display: flex;
+    align-items: center;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    animation: drift 45s linear infinite;
+}
+
+.favorites li { padding: 0 48px; }
+.favorites img { display: block; }
+
+@keyframes drift { to { transform: translateX(-100%); } }
+
+@media (max-width: 1080px) {
+    .about .board { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); grid-template-rows: none; }
+    .portrait { grid-row: span 3; }
+    .greeting { grid-column: auto; padding: 28px; }
+}
+
+@media (max-width: 700px) {
+    .about .board { grid-template-columns: minmax(0, 1fr); }
+    .portrait { grid-row: auto; }
+    .greeting { padding: 28px 24px; }
+}
+
+@media (max-width: 700px) {
+    .favorites li { padding: 0 28px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .favorites { -webkit-mask: none; mask: none; border-radius: 10px; }
+    .favorites ul { flex: 1; flex-wrap: wrap; justify-content: center; row-gap: 16px; animation: none; }
+    .favorites ul + ul { display: none; }
+}

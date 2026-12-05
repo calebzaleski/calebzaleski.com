@@ -63,6 +63,31 @@
     transform: translateY(-1px);
 }
 
+/* Outside links (GitHub, YouTube): plain links centered in the bar,
+   quieter than the site's own page buttons */
+.navbar-ext {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 4px;
+}
+
+.navbar .navbar-ext a {
+    color: var(--text-muted);
+    font-weight: 400;
+    font-size: clamp(13px, 1.5vw, 15px);
+    padding: 6px 10px;
+    white-space: nowrap;
+}
+
+.navbar .navbar-ext a:hover {
+    background-color: transparent;
+    color: var(--text-main);
+    text-decoration: underline;
+    transform: none;
+}
+
 .navbarleft {
     display: flex;
     flex-direction: column;
@@ -168,7 +193,19 @@
 }
 
 @media (max-width: 480px) {
-    .navbarleft h3 {
+    .navbarleft h3,
+    .navbarleft {
         display: none;
+    }
+
+    /* No room to center on phones: sit the outside links on the right */
+    .navbar-ext {
+        position: static;
+        transform: none;
+        margin-left: auto;
+    }
+
+    .navbar .navbar-ext a {
+        padding: 6px 6px;
     }
 }

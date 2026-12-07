@@ -1,3 +1,7 @@
 # calebzaleski.com
-this is my website I host with nginx. it is a simple dashboard for all my projects and daily needs. It is very much a work in progress. it has right now 3 API's. a Bible verse of the day, a quote of the day and a random way to say no to someone. The idea behind devepling this was top ahve it be a startup page for me whenever I open the safari so that i have all the info I might need right there.
 
+My personal start page, the first thing I see when I open Safari. It's a simple
+dashboard with my daily info (Bible verse, quote of the day, a stock price, and a
+creative way to say no) and links to my projects. Still a work in progress.
+
+🔗 **[calebzaleski.com](https://calebzaleski.com)**

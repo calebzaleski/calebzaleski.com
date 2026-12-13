@@ -201,6 +201,17 @@ body.home {
 .links a { padding: 8px 0; color: var(--mist-soft); text-underline-offset: 4px; }
 .links a:hover { color: var(--brass); }
 
+/* Home page on computers (About shares this file): less vertical space so the footer shows without scrolling */
+@media (min-width: 861px) {
+    .home:not(.about) #navbar { min-height: 72px; }
+    .home:not(.about) .navbar { padding-block: 10px; }
+    .home:not(.about) .board { padding-block: 8px 20px; }
+    .home:not(.about) .tile { gap: 12px; padding-block: 16px; }
+    .home:not(.about) .verse { min-height: 280px; padding-block: 28px 22px; }
+    .home:not(.about) .quiz { min-height: 80px; padding-block: 12px; }
+    .home:not(.about) .links { padding-block: 4px 16px; }
+}
+
 @media (max-width: 860px) {
     .board { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .verse { grid-row: auto; min-height: 300px; }

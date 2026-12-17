@@ -1,16 +1,18 @@
-/* Home page, and the base theme for About. One bright tile (the verse) leads; the rest sit back. */
+/* Home page, and the base theme for About.
+   "Editorial paper": a front page. Warm paper, near-black ink, one terracotta accent.
+   No filled boxes: columns are divided by hairline rules. The verse is the lead story. */
 
 :root {
-    --slate: #2b3c48;
-    --tile: #364a57;
-    --lit: #f0f4f5;
-    --ink: #1a2932;
-    --ink-soft: #4c606c;
-    --mist: #e3ebee;
-    --mist-soft: #aebfc8;
-    --brass: #e2bf73;
-    --sans: "Avenir Next", "Segoe UI", system-ui, sans-serif;
-    --book: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+    --paper: #f5f0e6;
+    --paper-deep: #ece5d6;
+    --ink: #1d1a16;
+    --ink-soft: #6a5f53;
+    --rule: #cbbfac;
+    --accent: #9a3a24;
+    --accent-soft: #c8826d;
+    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+    --sans: "Avenir Next", "Helvetica Neue", "Segoe UI", system-ui, sans-serif;
+    --gutter: 28px;
 }
 
 * { box-sizing: border-box; }
@@ -21,13 +23,15 @@ body.home {
     min-height: 100vh;
     display: flex;
     flex-direction: column;
-    background: var(--slate);
-    color: var(--mist);
-    font-family: var(--sans);
-    line-height: 1.5;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--serif);
+    line-height: 1.45;
+    -webkit-font-smoothing: antialiased;
 }
 
 .home p, .home h2 { margin: 0; }
+.home ::selection { background: var(--accent); color: var(--paper); }
 
 .sr-only {
     position: absolute;
@@ -39,200 +43,320 @@ body.home {
 }
 
 .home :focus-visible {
-    outline: 3px solid var(--brass);
+    outline: 2px solid var(--accent);
     outline-offset: 3px;
 }
 
-/* Navbar: same markup as every page, quieter here so the verse leads */
-#navbar { min-height: 92px; }
+/* Reserve the masthead's height so the page doesn't jump when it loads */
+#navbar { min-height: 78px; }
 
-.home .navbar {
-    position: static;
-    max-width: 1168px;
-    margin: 0 auto;
-    padding: 12px 24px;
-    background: none;
-    border: 0;
-    box-shadow: none;
-    backdrop-filter: none;
-    -webkit-backdrop-filter: none;
-}
-
-.home .navbar a {
-    color: var(--mist);
+/* Small sans label over each column, like a section slug */
+.kicker {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 8px !important;
     font-family: var(--sans);
-    font-size: 1rem;
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--accent);
 }
 
-.home .navbar a:first-child { padding-left: 0; }
-.home .navbar a:hover { background: none; color: var(--brass); transform: none; }
-/* Swaps the shared PNG for the brass CZ on this page only */
-.home .navbar .logo { display: block; width: auto; height: 52px; padding: 0; content: url("images/cz-mark.svg"); }
-.home .navbar .logo:hover { transform: none; }
-
-.home .navbarleft h3 {
-    background: none;
-    -webkit-text-fill-color: currentColor;
-    color: var(--mist-soft);
-    font-family: var(--sans);
-    font-size: 1rem;
-    font-weight: 500;
-    letter-spacing: 0;
-    text-transform: none;
-}
-
-/* Tiles */
+/* The front page grid. Gaps are zero: the rules and padding do the spacing. */
 .board {
     width: 100%;
-    max-width: 1168px;
+    max-width: 1200px;
     margin: 0 auto;
-    padding: 16px 24px 32px;
+    padding: 4px 32px 0;
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 16px;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 2.6fr) minmax(0, 2.4fr);
+    grid-template-areas:
+        "verse goals goals"
+        "verse time  stock"
+        "quote no    no"
+        "quiz  quiz  quiz";
 }
 
-.tile {
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    gap: 20px;
-    padding: 22px 24px;
-    border-radius: 10px;
-    background: var(--tile);
+.board > section {
+    padding: 16px 0;
     overflow-wrap: anywhere;
 }
 
+.verse  { grid-area: verse; padding-right: var(--gutter) !important; }
+.goals  { grid-area: goals; }
+.time   { grid-area: time; }
+.stock  { grid-area: stock; }
+.quote  { grid-area: quote; padding-right: var(--gutter) !important; }
+.no     { grid-area: no; }
+.quiz   { grid-area: quiz; }
+
+/* Vertical column rules */
+.goals, .time, .no { border-left: 1px solid var(--rule); padding-left: var(--gutter) !important; }
+.stock { border-left: 1px solid var(--rule); padding-left: 20px !important; }
+.time  { padding-right: 20px !important; }
+
+/* Horizontal rules between stories */
+.time, .stock, .quote, .no { border-top: 1px solid var(--rule); }
+
 .caption {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: baseline;
-    gap: 2px 16px;
+    margin-top: 8px !important;
     font-size: 0.9375rem;
+    font-style: italic;
+    color: var(--ink-soft);
 }
 
-.caption h2 { font-size: inherit; font-weight: 500; color: var(--mist-soft); }
 .source:empty { display: none; }
 
-.verse {
-    grid-column: span 2;
-    grid-row: span 2;
-    min-height: 360px;
-    padding: 40px 44px 32px;
-    border-radius: 18px;
-    background: var(--lit);
-    color: var(--ink);
-}
+/* Lead story */
+.verse { display: flex; flex-direction: column; padding-top: 18px !important; }
 
 .verse-text {
-    max-width: 32ch;
-    font-family: var(--book);
-    font-size: clamp(1.625rem, 1.1rem + 1.9vw, 2.5rem);
-    line-height: 1.3;
+    max-width: 34ch;
+    font-size: clamp(1.5rem, 1rem + 1.6vw, 2.125rem);
+    line-height: 1.28;
+    letter-spacing: -0.005em;
     text-wrap: pretty;
 }
 
-.verse-text.long { max-width: 58ch; font-size: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem); line-height: 1.5; }
-.verse .caption { font-size: 1rem; }
-.verse .source { font-weight: 600; }
-.verse .caption h2 { color: var(--ink-soft); }
+.verse-text::first-letter {
+    float: left;
+    margin: 0.06em 0.08em 0 0;
+    font-size: 3.1em;
+    font-weight: 700;
+    line-height: 0.82;
+    color: var(--accent);
+}
 
+.verse-text.long { max-width: 54ch; font-size: clamp(1.1875rem, 1rem + 0.5vw, 1.375rem); line-height: 1.5; }
+.verse-text.long::first-letter { font-size: 3.4em; }
+.verse-text.failed::first-letter { float: none; font-size: inherit; font-weight: inherit; color: inherit; margin: 0; }
+
+.verse .caption {
+    margin-top: auto !important;
+    padding-top: 14px;
+    font-size: 1rem;
+}
+
+.verse .source::before { content: "— "; }
+
+/* Goals: a numbered list with empty check boxes */
+.goals-head {
+    margin-bottom: 6px !important;
+    font-size: 1.375rem;
+    font-weight: 700;
+    line-height: 1.15;
+}
+
+.goal-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    counter-reset: goal;
+}
+
+.goal-list li {
+    counter-increment: goal;
+    display: grid;
+    grid-template-columns: 1.6em 15px 1fr;
+    align-items: baseline;
+    gap: 10px;
+    padding: 6px 0;
+    border-bottom: 1px dotted var(--rule);
+    font-size: 1rem;
+    line-height: 1.3;
+}
+
+.goal-list li:last-child { border-bottom: 0; }
+
+.goal-list li::before {
+    content: counter(goal, decimal-leading-zero);
+    grid-column: 1;
+    grid-row: 1;
+    font-variant-numeric: oldstyle-nums;
+    font-style: italic;
+    color: var(--accent);
+}
+
+.goal-list .box {
+    grid-column: 2;
+    width: 13px;
+    height: 13px;
+    border: 1.5px solid var(--ink);
+    transform: translateY(1px);
+}
+
+/* Briefs: time and stock */
 .figure {
-    font-size: clamp(1.75rem, 3.2vw, 2.25rem);
-    font-weight: 500;
-    line-height: 1.2;
-    font-variant-numeric: tabular-nums;
+    font-size: clamp(1.5rem, 2.4vw, 1.875rem);
+    font-weight: 600;
+    line-height: 1.1;
+    font-variant-numeric: tabular-nums lining-nums;
 }
 
 #current-time { white-space: nowrap; }
 
-.quote { grid-column: span 2; }
-.quote-text { max-width: 60ch; font-size: 1.25rem; }
-.no-text { min-height: 4.5em; }
+.quote-text {
+    max-width: 62ch;
+    font-size: 1.1875rem;
+    font-style: italic;
+    line-height: 1.4;
+    text-wrap: pretty;
+}
 
-/* A tile whose data could not load */
-.tile .failed { font-family: var(--sans); font-size: 1.0625rem; font-weight: 400; line-height: 1.5; color: var(--mist-soft); }
-.verse .failed { color: var(--ink-soft); }
+.quote .source::before { content: "— "; }
 
-/* Quiz: the one thing on the page you operate */
+.no-text { min-height: 2.9em; font-size: 1.0625rem; line-height: 1.4; }
+
+/* A column whose data could not load */
+.board .failed { font-family: var(--sans); font-size: 0.9375rem; font-weight: 400; font-style: normal; line-height: 1.45; color: var(--ink-soft); }
+
+/* Quiz: a puzzle box along the bottom of the page, set off by a heavy rule */
 .quiz {
-    grid-column: 1 / -1;
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
     align-items: center;
-    gap: 16px 32px;
-    min-height: 96px;
-    padding: 20px 24px;
-    border: 1px solid #4d6472;
-    border-radius: 10px;
+    gap: 12px 32px;
+    padding: 12px 0 14px !important;
+    border-top: 2px solid var(--ink);
 }
 
-.quiz h2 { font-size: 1.0625rem; font-weight: 600; }
-.quiz-intro p { color: var(--mist-soft); }
+.quiz h2 {
+    font-weight: 700;
+    font-variant-caps: all-small-caps;
+    letter-spacing: 0.08em;
+    font-size: 1.1875rem;
+}
+
+.quiz-intro p { font-style: italic; color: var(--ink-soft); }
 .quiz-form { display: flex; align-items: center; gap: 12px; }
-.letter { min-width: 1.2em; font-size: 2.25rem; font-weight: 600; line-height: 1; text-align: center; color: var(--brass); }
+.quiz-form label { font-variant-caps: all-small-caps; letter-spacing: 0.08em; font-size: 1.0625rem; }
+
+.letter {
+    min-width: 1.2em;
+    font-size: 2.25rem !important;
+    font-weight: 700;
+    font-variant-caps: normal !important;
+    line-height: 1;
+    text-align: center;
+    color: var(--accent);
+}
 
 .quiz input, .quiz button {
-    height: 44px;
-    border-radius: 8px;
+    height: 38px;
+    border-radius: 0;
     font: inherit;
 }
 
-.quiz input { color-scheme: dark; min-width: 0; padding: 0 12px; border: 1px solid #7f97a4; background: var(--slate); color: var(--mist); }
-#quiz-count { width: 72px; }
-#quiz-answer { width: 180px; }
-.quiz button { border: 0; cursor: pointer; font-weight: 600; white-space: nowrap; }
-.primary { padding: 0 20px; background: var(--brass); color: var(--ink); }
-.primary:hover { background: #edd08f; }
-.quiet { padding: 0 8px; background: none; color: var(--mist-soft); }
-.quiet:hover { color: var(--mist); }
+.quiz input {
+    min-width: 0;
+    padding: 0 4px;
+    border: 0;
+    border-bottom: 1.5px solid var(--ink);
+    background: transparent;
+    color: var(--ink);
+    font-size: 1.0625rem;
+}
 
+.quiz input:focus-visible { outline: none; border-bottom-color: var(--accent); box-shadow: 0 1.5px 0 var(--accent); }
+#quiz-count { width: 56px; text-align: center; }
+#quiz-answer { width: 180px; }
+
+.quiz button { border: 0; cursor: pointer; white-space: nowrap; }
+
+.primary {
+    padding: 0 18px;
+    background: var(--ink);
+    color: var(--paper);
+    font-family: var(--sans) !important;
+    font-size: 0.75rem !important;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+}
+
+.primary:hover { background: var(--accent); }
+.quiet { padding: 0 6px; background: none; color: var(--ink-soft); font-style: italic; }
+.quiet:hover { color: var(--accent); }
+
+/* Footer: hairline rule, small caps links, colophon */
 .links {
     width: 100%;
-    max-width: 1168px;
+    max-width: 1200px;
     margin: auto auto 0;
-    padding: 8px 24px 32px;
+    padding: 0 32px 14px;
     display: flex;
-    gap: 24px;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 4px 24px;
 }
 
-.links a { padding: 8px 0; color: var(--mist-soft); text-underline-offset: 4px; }
-.links a:hover { color: var(--brass); }
-
-/* Home page on computers (About shares this file): less vertical space so the footer shows without scrolling */
-@media (min-width: 861px) {
-    .home:not(.about) #navbar { min-height: 72px; }
-    .home:not(.about) .navbar { padding-block: 10px; }
-    .home:not(.about) .board { padding-block: 8px 20px; }
-    .home:not(.about) .tile { gap: 12px; padding-block: 16px; }
-    .home:not(.about) .verse { min-height: 280px; padding-block: 28px 22px; }
-    .home:not(.about) .quiz { min-height: 80px; padding-block: 12px; }
-    .home:not(.about) .links { padding-block: 4px 16px; }
+.links::before {
+    content: "";
+    flex-basis: 100%;
+    height: 0;
+    border-top: 1px solid var(--ink);
+    margin-bottom: 4px;
 }
 
+.links nav { display: flex; gap: 22px; }
+
+.links a {
+    padding: 4px 0;
+    color: var(--ink);
+    text-decoration: none;
+    font-variant-caps: all-small-caps;
+    letter-spacing: 0.09em;
+    font-size: 1.0625rem;
+    border-bottom: 1px solid transparent;
+}
+
+.links a:hover { color: var(--accent); border-bottom-color: currentColor; }
+
+.colophon { margin: 0; font-size: 0.8125rem; font-style: italic; color: var(--ink-soft); }
+
+/* Tablet: two columns */
 @media (max-width: 860px) {
-    .board { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .verse { grid-row: auto; min-height: 300px; }
-    .no { grid-column: 1 / -1; }
-    .no-text { min-height: 3em; }
+    .board {
+        padding: 0 24px;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        grid-template-areas:
+            "verse verse"
+            "goals goals"
+            "time  stock"
+            "quote quote"
+            "no    no"
+            "quiz  quiz";
+    }
+
+    body:not(.about) .board > section { border-left: 0 !important; padding-left: 0 !important; padding-right: 0 !important; }
+    .goals { border-top: 1px solid var(--rule); }
+    .stock { border-left: 1px solid var(--rule) !important; padding-left: 20px !important; }
+    .verse { padding-bottom: 20px !important; }
+    .verse-text { max-width: none; }
+    .links { padding: 0 24px 16px; }
 }
 
+/* Phone: one column */
 @media (max-width: 560px) {
-    .board { padding: 8px 16px 24px; gap: 12px; }
-    .home .navbar { padding: 12px 16px; }
-    .links { padding: 8px 16px 24px; }
-    .verse { padding: 28px 24px 24px; }
-    .tile:not(.verse) { padding: 18px; }
-    .figure { font-size: clamp(1rem, 5vw, 1.75rem); }
-    .time .caption, .stock .caption { flex-direction: column; }
+    .board {
+        padding: 0 16px;
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-areas: "verse" "goals" "time" "stock" "quote" "no" "quiz";
+    }
+
+    .stock { border-left: 0 !important; padding-left: 0 !important; }
+    .verse-text { font-size: 1.5rem; }
+    .figure { font-size: 1.625rem; }
     .quote-text { font-size: 1.125rem; }
-    .no-text { min-height: 4.5em; }
-    .quiz { padding: 18px; }
     .quiz-form { width: 100%; }
     .quiz-form .primary { flex: 1 0 auto; }
     #quiz-answer { flex: 1 1 80px; width: 80px; }
+    .links { padding: 0 16px 20px; }
+    .colophon { flex-basis: 100%; }
 }
 
 @media (prefers-reduced-motion: reduce) {

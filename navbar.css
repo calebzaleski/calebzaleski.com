@@ -1,211 +1,115 @@
 /* ==========================================================================
-   Navbar component styles
-   Self-contained: pages that only need the navbar (e.g. bible.html) can
-   load just this file instead of the full site style.css.
+   Navbar: a thin newspaper masthead.
+   Page links left, nameplate centered, outside links right,
+   then a hairline-over-heavy rule like a front page.
+   Self-contained so pages that only load this file still look right.
    ========================================================================== */
 
 :root {
-    --navbar-bg: rgba(243, 244, 246, 0.88);
-    --navbar-border: rgba(255, 255, 255, 0.4);
-    --text-main: #1e293b;
-    --text-muted: #475569;
-    --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
-    --transition-speed: 0.25s;
-    --transition-timing: cubic-bezier(0.4, 0, 0.2, 1);
+    --mast-paper: #f5f0e6;
+    --mast-ink: #1d1a16;
+    --mast-ink-soft: #6a5f53;
+    --mast-accent: #9a3a24;
+    --mast-serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
 }
 
 .navbar {
-    background-color: var(--navbar-bg);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    border-bottom: 1px solid var(--navbar-border);
-    box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.12);
-    padding: 8px 20px;
-    display: flex;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
     align-items: center;
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    z-index: 3;
+    gap: 16px;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 14px 32px 10px;
     box-sizing: border-box;
-    transition: background-color var(--transition-speed) var(--transition-timing);
+    background: var(--mast-paper);
+    color: var(--mast-ink);
+    font-family: var(--mast-serif);
+    /* the front-page rule: hairline above a heavier line */
+    border-bottom: 3px double var(--mast-ink);
 }
 
-.logo {
-    width: 40px;
-    height: 40px;
-    padding-right: 10px;
-    transition: transform var(--transition-speed) var(--transition-timing);
-}
-
-.logo:hover {
-    transform: scale(1.06) rotate(3deg);
-}
-
-/* Clean, non-leaking navbar links and site title */
-.navbar a,
-.navbar .dropdown-btn {
-    color: var(--text-main);
+.navbar a {
+    color: var(--mast-ink);
     text-decoration: none;
-    padding: 8px 16px;
-    font-size: clamp(14px, 1.8vw, 18px);
-    font-family: var(--font-sans), serif;
-    font-weight: 600;
-    border-radius: 6px;
-    transition: all var(--transition-speed) var(--transition-timing);
 }
 
-.navbar a:hover,
-.navbar .dropdown-btn:hover {
-    background-color: rgba(0, 0, 0, 0.06);
-    color: #000;
-    transform: translateY(-1px);
-}
-
-/* Outside links (GitHub, YouTube): plain links centered in the bar,
-   quieter than the site's own page buttons */
+.mast-pages,
 .navbar-ext {
-    position: absolute;
-    left: 50%;
-    transform: translateX(-50%);
     display: flex;
-    gap: 4px;
+    gap: 20px;
+    font-variant-caps: all-small-caps;
+    letter-spacing: 0.09em;
+    font-size: 1.0625rem;
 }
 
-.navbar .navbar-ext a {
-    color: var(--text-muted);
-    font-weight: 400;
-    font-size: clamp(13px, 1.5vw, 15px);
-    padding: 6px 10px;
-    white-space: nowrap;
+.navbar-ext { justify-content: flex-end; }
+.navbar-ext a { color: var(--mast-ink-soft); }
+
+.mast-pages a,
+.navbar-ext a {
+    padding: 4px 0;
+    border-bottom: 1px solid transparent;
+    transition: color 0.15s, border-color 0.15s;
 }
 
-.navbar .navbar-ext a:hover {
-    background-color: transparent;
-    color: var(--text-main);
-    text-decoration: underline;
-    transform: none;
+.mast-pages a:hover,
+.navbar-ext a:hover {
+    color: var(--mast-accent);
+    border-bottom-color: currentColor;
 }
 
-.navbarleft {
+.mast-title {
     display: flex;
     flex-direction: column;
-    justify-content: center;
-    align-items: flex-end;
-    flex-grow: 1;
-    letter-spacing: 5px;
+    align-items: center;
+    text-align: center;
 }
 
-.navbarleft h3 {
-    margin: 0;
-    font-family: var(--font-sans);
-    font-weight: 800;
-    letter-spacing: 4px;
-    text-transform: uppercase;
-    font-size: clamp(12px, 1.6vw, 17px);
-    background: linear-gradient(135deg, #0f172a 0%, #475569 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
+.navbar .nameplate {
+    font-size: 2.125rem;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -0.01em;
 }
 
-/* Dropdown styling */
-.dropdown {
-    position: relative;
-    display: inline-block;
-    font-family: var(--font-sans);
+.navbar .nameplate:hover { color: var(--mast-accent); }
+
+.mast-title h3 {
+    margin: 5px 0 0;
+    font-family: var(--mast-serif);
+    font-size: 0.8125rem;
+    font-weight: 400;
+    font-style: italic;
+    letter-spacing: 0.04em;
+    color: var(--mast-ink-soft);
 }
 
-.dropdown-btn {
-    background: none;
-    border: none;
-    cursor: pointer;
+.navbar :focus-visible {
+    outline: 2px solid var(--mast-accent);
+    outline-offset: 3px;
 }
 
-.dropdown-content {
-    display: none;
-    position: absolute;
-    background-color: rgba(255, 255, 255, 0.96);
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
-    min-width: 170px;
-    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.15), 0 8px 10px -6px rgba(0, 0, 0, 0.15);
-    border: 1px solid rgba(0, 0, 0, 0.08);
-    border-radius: 8px;
-    z-index: 1;
-    overflow: hidden;
-    margin-top: 4px;
-    animation: dropdownFadeIn 0.2s var(--transition-timing);
+/* Tablet: shrink the nameplate a little */
+@media (max-width: 860px) {
+    .navbar { padding: 12px 24px 8px; }
+    .navbar .nameplate { font-size: 1.75rem; }
+    .mast-pages, .navbar-ext { gap: 14px; font-size: 1rem; }
 }
 
-@keyframes dropdownFadeIn {
-    from {
-        opacity: 0;
-        transform: translateY(8px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-.dropdown-content a {
-    display: block;
-    padding: 10px 16px;
-    font-size: clamp(14px, 1.6vw, 17px);
-    font-weight: 600;
-    color: var(--text-muted);
-    transition: all 0.2s var(--transition-timing);
-    border-radius: 0;
-}
-
-.dropdown-content a:hover {
-    background-color: rgba(0, 0, 0, 0.04);
-    color: #000;
-    padding-left: 20px; /* Subtle slide interaction on hover */
-}
-
-.dropdown:hover .dropdown-content {
-    display: block;
-}
-
-/* ==========================================================================
-   Responsive Adaptations (Tablet & Mobile)
-   ========================================================================== */
-
-@media (max-width: 768px) {
+/* Phone: nameplate on top, all links on one centered row under it */
+@media (max-width: 560px) {
     .navbar {
-        padding: 8px 12px;
+        grid-template-columns: auto auto;
+        justify-content: center;
+        gap: 6px 18px;
+        padding: 12px 16px 8px;
     }
-
-    .navbar a,
-    .navbar .dropdown-btn {
-        padding: 6px 10px;
-    }
-
-    .navbarleft {
-        letter-spacing: 2px;
-    }
-
-    .navbarleft h3 {
-        letter-spacing: 2px;
-    }
+    .mast-title { grid-column: 1 / -1; grid-row: 1; }
+    .mast-pages, .navbar-ext { gap: 14px; }
+    .navbar .nameplate { font-size: 1.625rem; }
 }
 
-@media (max-width: 480px) {
-    .navbarleft h3,
-    .navbarleft {
-        display: none;
-    }
-
-    /* No room to center on phones: sit the outside links on the right */
-    .navbar-ext {
-        position: static;
-        transform: none;
-        margin-left: auto;
-    }
-
-    .navbar .navbar-ext a {
-        padding: 6px 6px;
-    }
+@media (prefers-reduced-motion: reduce) {
+    .navbar a { transition: none; }
 }

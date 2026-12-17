@@ -35,42 +35,45 @@
     <h1 class="sr-only">Caleb Zaleski</h1>
 
     <section class="tile verse" aria-labelledby="verse-label">
+        <h2 id="verse-label" class="kicker">Verse of the day</h2>
         <p class="verse-text" id="verse">Loading today’s verse…</p>
-        <div class="caption">
-            <span class="source" id="verse-source"></span>
-            <h2 id="verse-label">Verse of the day</h2>
-        </div>
+        <p class="caption"><span class="source" id="verse-source"></span></p>
+    </section>
+
+    <!-- placeholder goals: replace -->
+    <section class="goals" aria-labelledby="goals-label">
+        <h2 id="goals-label" class="kicker">The year ahead</h2>
+        <p class="goals-head">Goals for 2027</p>
+        <ol class="goal-list">
+            <li><span class="box" aria-hidden="true"></span>Finish freshman year with a 3.8+ GPA</li>
+            <li><span class="box" aria-hidden="true"></span>Hike 100 trail miles</li>
+            <li><span class="box" aria-hidden="true"></span>Ship Stir It Up v2</li>
+            <li><span class="box" aria-hidden="true"></span>Read the Bible cover to cover</li>
+            <li><span class="box" aria-hidden="true"></span>Run a half marathon</li>
+        </ol>
     </section>
 
     <section class="tile time" aria-labelledby="time-label">
+        <h2 id="time-label" class="kicker">Current time</h2>
         <p class="figure" id="current-time">&nbsp;</p>
-        <div class="caption">
-            <span class="source" id="current-date"></span>
-            <h2 id="time-label">Current time</h2>
-        </div>
+        <p class="caption"><span class="source" id="current-date"></span></p>
     </section>
 
     <section class="tile stock" aria-labelledby="stock-label">
+        <h2 id="stock-label" class="kicker">FBGRX</h2>
         <p class="figure" id="FBGRX">Loading…</p>
-        <div class="caption">
-            <span class="source" id="stock-change"></span>
-            <h2 id="stock-label">FBGRX</h2>
-        </div>
+        <p class="caption"><span class="source" id="stock-change"></span></p>
     </section>
 
     <section class="tile quote" aria-labelledby="quote-label">
+        <h2 id="quote-label" class="kicker">Quote of the day</h2>
         <p class="quote-text" id="quote">Loading today’s quote…</p>
-        <div class="caption">
-            <span class="source" id="quote-source"></span>
-            <h2 id="quote-label">Quote of the day</h2>
-        </div>
+        <p class="caption"><span class="source" id="quote-source"></span></p>
     </section>
 
     <section class="tile no" aria-labelledby="no-label">
+        <h2 id="no-label" class="kicker">Just say no</h2>
         <p class="no-text" id="no">Loading…</p>
-        <div class="caption">
-            <h2 id="no-label">Just say no</h2>
-        </div>
     </section>
 
     <section class="quiz" aria-labelledby="quiz-label">
@@ -95,8 +98,11 @@
 </main>
 
 <footer class="links">
-    <a href="https://github.com/calebzaleski">GitHub</a>
-    <a href="https://www.linkedin.com/in/caleb-zaleski">LinkedIn</a>
+    <nav aria-label="Elsewhere">
+        <a href="https://github.com/calebzaleski">GitHub</a>
+        <a href="https://www.linkedin.com/in/caleb-zaleski">LinkedIn</a>
+    </nav>
+    <p class="colophon">Printed daily on a Raspberry Pi 5</p>
 </footer>
 
 <script src="Index.js"></script>

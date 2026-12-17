@@ -2,7 +2,7 @@
 // learning: true puts a small pulsing dot on a language or tool.
 
 const ABOUT = {
-    bio: "I'm a freshman at The Ohio State University. I build apps, run my own servers on a Raspberry Pi 5, and wire up hardware on my workbench. Outside of code you'll find me hiking, watching F1, or re-watching Lord of the Rings.",
+    bio: "I'm a freshman in the Honors Computer Science & Engineering program at The Ohio State University, working toward a dual degree in Data Analytics. On campus I'm the sponsorship point of contact for HACK OHI/O, and I'm planning to join the Marine Corps Reserve officer program to work in intelligence. Outside of class I build and run my own stuff: this site and my APIs are self-hosted on a Raspberry Pi 5 with Docker, Coolify and Cloudflare. I write Python and FastAPI for the back end, Swift for apps, and C++ for ESP32 hardware on my workbench, and I design 3D-printed parts in Fusion 360. When I'm not coding, you'll find me outdoors hiking, watching F1, or re-watching Lord of the Rings.",
     links: [
         { label: "GitHub", href: "https://github.com/calebzaleski" },
         { label: "LinkedIn", href: "https://www.linkedin.com/in/caleb-zaleski" },

@@ -25,7 +25,7 @@ h2 { margin: 6px 0 28px; font-size: 3rem; letter-spacing: -.045em; line-height: 
 .intro { grid-column: 1 / 9; }
 h1 { margin: 10px 0 0; font-size: clamp(3.5rem, 10vw, 8.5rem); line-height: .85; letter-spacing: -.065em; }
 h1 span { color: var(--blue); }
-.meta { grid-column: 1 / 9; display: grid; grid-template-columns: repeat(2, minmax(0, 220px)); border-top: 2px solid var(--text); margin-top: 24px; }
+.meta { grid-column: 1 / 9; display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); border-top: 2px solid var(--text); margin-top: 24px; }
 .meta div { padding: 12px 16px 0 0; } .meta small { display: block; font-family: var(--mono); font-size: .6875rem; color: var(--soft); text-transform: uppercase; } .meta strong { font-size: .9375rem; }
 #bio { grid-column: 1 / 8; margin: 4px 0 0; font-size: 1.125rem; }
 #links { grid-column: 1 / 9; display: flex; gap: 0; }

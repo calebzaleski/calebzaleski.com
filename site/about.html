@@ -1,47 +1,31 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>About | Caleb Zaleski</title>
-    <link rel="stylesheet" href="/css/navbar.css">
-    <link rel="stylesheet" href="/css/home.css?v=2">
-    <link rel="stylesheet" href="/css/about.css?v=2">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About | Caleb Zaleski</title>
+<link rel="icon" type="image/png" href="/images/cz.png">
+<link rel="stylesheet" href="/css/about.css?v=3">
 </head>
-<body class="home about">
-<div id="navbar"></div>
-
-<main class="board">
-    <img class="portrait" src="/images/fullprofile.jpeg" width="3748" height="5122" alt="Caleb Zaleski">
-
-    <section class="greeting">
-        <h1>Hey there friend!</h1>
-        <p>
-            My name is Caleb Zaleski, and this is my very own website run on a Raspberry Pi 5. I am a freshman in college, and I am going to The Ohio State University!
-            I have been working on a few public projects on GitHub that you can find here under my username @calebzaleski or by clicking the link on the footer. My résumé can be found by clicking: <a href="/files/Caleb_Zaleski_CV.pdf">Resume</a></p>
+<body>
+<header><div class="bar">
+    <b>CZ</b>
+    <nav aria-label="Page"><a href="#home" class="on">[01] About</a><a href="#projects">[02] Projects</a><a href="#languages">[03] Languages</a><a href="#tools">[04] Tools</a></nav>
+    <div class="right"><button id="theme" type="button"></button><a class="back" data-dashboard href="/home" title="Go to dashboard">Caleb Zaleski <span>→</span></a></div>
+</div></header>
+<main>
+    <section id="home">
+        <div class="intro"><span class="tag">[01] — About</span><h1>Caleb<br>Zaleski<span>.</span></h1></div>
+        <div class="meta"><div><small>Study</small><strong>Honors CSE</strong></div><div><small>School</small><strong>Ohio State '30</strong></div></div>
+        <p id="bio"></p>
+        <div id="links"></div>
+        <div class="photo-wrap"><img class="photo" src="/images/fullprofile.jpeg" alt="Caleb Zaleski"></div>
     </section>
-
-    <section class="tile">
-        <p>
-            I am studying Computer Science and Engineering in the Honors Program with a dual degree in Data Analytics.
-            During the time I spend in college, I plan to go into the United States Marine Reserve Officer Corps and work in an intelligence role for the Corps.
-        </p>
-    </section>
-
-    <section class="tile">
-        <p>
-            I love to be outdoors hiking and being in nature. I enjoy watching baseball, soccer, golf and Formula 1 races. I also like to spend my time working
-            on various projects with my 3D printer, and my webservers. When I have time to just chill, I love to watch things like Star Wars and Lord of the Rings.
-        </p>
-    </section>
+    <section id="projects"><span class="tag">[02]</span><h2>Projects</h2><div class="table" id="project-list"></div></section>
+    <section id="languages"><span class="tag">[03]</span><h2>Languages</h2><p class="legend"><i class="dot"></i> currently learning</p><div class="matrix" id="lang-grid"></div></section>
+    <section id="tools"><span class="tag">[04]</span><h2>Tools</h2><p class="legend"><i class="dot"></i> currently learning</p><div id="tool-groups"></div></section>
 </main>
-
-<footer class="links">
-    <a href="https://github.com/calebzaleski">GitHub</a>
-    <a href="https://www.linkedin.com/in/caleb-zaleski">LinkedIn</a>
-</footer>
-
-<!-- Load navbar -->
-<script src="/js/navbar.js"></script>
+<footer><span>© <span id="year"></span> Caleb Zaleski</span><span>Built on a Raspberry Pi 5</span></footer>
+<script src="/js/about.js?v=1"></script>
 </body>
 </html>

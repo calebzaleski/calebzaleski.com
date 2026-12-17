@@ -4,6 +4,8 @@ on:
         - main
 jobs:
   purge:
+    permissions:
+      {}
     runs-on: ubuntu-latest
     steps:
       - name: Delay for Coolify Deployment

@@ -24,11 +24,11 @@ const ABOUT = {
           text: "An ESP32 that watches air quality and room presence, then runs the bench lights and solder-smoke fans." },
     ],
 
-    languages: ["Python", "HTML", "Swift", "JavaScript", "CSS", "Java", "C / C++", "SQL"],
+    languages: ["Python", "HTML", "Swift", "JavaScript", "CSS", "Java", { name: "C / C++", learning: true }, "SQL"],
 
     tools: [
         { group: "Servers", items: ["Raspberry Pi", "Docker", "Coolify", "Cloudflare", "Linux", "nginx", "FastAPI"] },
-        { group: "Hardware", items: ["Arduino", "PlatformIO", "ESP32", "MQTT", { name: "KiCad", learning: true }, "3D Printing", "Fusion 360"] },
+        { group: "Hardware", items: ["Arduino", "PlatformIO", "ESP32", { name: "MQTT", learning: true }, { name: "KiCad", learning: true }, "3D Printing", "Fusion 360"] },
         { group: "Dev apps", items: ["Git & GitHub", "Xcode"] },
         { group: "Databases", items: ["PostgreSQL", "SQLite"] },
     ],

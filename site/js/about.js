@@ -2,7 +2,7 @@
 // learning: true puts a small pulsing dot on a language or tool.
 
 const ABOUT = {
-    bio: "I'm a freshman in the Honors Computer Science & Engineering program at The Ohio State University, working toward a dual degree in Data Analytics. On campus I'm the sponsorship point of contact for HACK OHI/O, and I'm planning to join the Marine Corps Reserve officer program to work in intelligence. Outside of class I build and run my own stuff: this site and my APIs are self-hosted on a Raspberry Pi 5 with Docker, Coolify and Cloudflare. I write Python and FastAPI for the back end, Swift for apps, and C++ for ESP32 hardware on my workbench, and I design 3D-printed parts in Fusion 360. When I'm not coding, you'll find me outdoors hiking, watching F1, or re-watching Lord of the Rings.",
+    bio: "I am a freshman pursuing a B.S. in Computer Science & Engineering in the Honors program at The Ohio State University, working toward a dual degree in Data Analytics. On campus I'm a sponsorship point of contact for HACK OHI/O, and I'm planning to join the Marine Corps Reserve officer program to work in intelligence. Outside of class I build and run my own servers. This site and my APIs are self-hosted with Docker, Coolify and Cloudflare. For fun I design 3D-printed parts in Fusion 360 and print them on my Bambu Lab P1S. When I have free time, I like to spend it outdoors hiking and soaking up the sun with my family and friends. I also enjoy watching F1 and baseball when it is not so nice out.",
     links: [
         { label: "GitHub", href: "https://github.com/calebzaleski" },
         { label: "LinkedIn", href: "https://www.linkedin.com/in/caleb-zaleski" },
